@@ -6,15 +6,21 @@ The showcase lists 44 projects. This catalogue documents the 29 names verified f
 
 ## Flagship builds already made from this catalogue
 
-- Shikha Path BD — SSC/HSC pathway planner
-- Elaka Report BD — civic problem reporting
-- Krishi Sathi BD — farmer assistant with safeguards
+Three ideas are already built and live (the links need internet; this catalogue works offline):
+
+- [ShikhaPath BD](https://abusufian777.github.io/shikha-path-bd/) — SSC/HSC study and career pathway planner, built from Poth Dekhao
+- [ElakaReport BD](https://abusufian777.github.io/elaka-report-bd/) — neighbourhood problem reporting, built from RoadEye AI and AmarElaka AI
+- [KrishiSathi BD](https://abusufian777.github.io/krishi-sathi-bd/) — farmer assistant with safety safeguards, built from Bhumi Bondhu and the crop ideas
+
+## Finding an idea
+
+Search by name or keyword, tap a category chip (each chip shows how many of the 29 verified projects are in that category), and narrow by difficulty — Easy, Medium or Hard. The filters combine, and Reset clears them all. No account, no tracking; everything runs on the device.
 
 ## Catalogue
 
 | Project | Category | Summary | Improvement plan | Difficulty | Coverage / priority |
 |---|---|---|---|---|---|
-| Poth Dekhao | education | SSC/HSC study and career pathway guidance in Bangla and English. | Add group choice, admission roadmap and deadline tracker as an offline PWA. | Easy | Shikha Path BD (built) |
+| Poth Dekhao | education | SSC/HSC study and career pathway guidance in Bangla and English. | Add group choice, admission roadmap and deadline tracker as an offline PWA. | Easy | ShikhaPath BD (built) |
 | History Through Artworks | education | Learning history through famous artworks and their stories. | Add timeline quiz, zoomable public-domain art and Bangla notes. | Easy | Future: priority 3 |
 | Bodhipatra | education | A reading and knowledge-sharing concept for students. | Add offline reading lists, progress tracking and discussion prompts. | Easy | Future: priority 3 |
 | RU Informer AI | education | University information assistant concept for Rajshahi University students. | Add verified notice board, department directory and admission FAQ. | Medium | Future: priority 2 |
@@ -24,15 +30,15 @@ The showcase lists 44 projects. This catalogue documents the 29 names verified f
 | Asha AI | health | A supportive wellbeing and hope-focused assistant concept. | Add mood journal with clear non-medical safeguards and helpline links. | Hard | Future: priority 3, needs expert review |
 | SHUNAO AI | accessibility | Listening and voice-access support concept. | Add Bangla speech-to-text notes and large-text mode. | Hard | Future: priority 2 |
 | SignTalk | accessibility | Sign-language communication support concept. | Add Bangla sign alphabet cards and practice mode with community review. | Hard | Future: priority 2, needs Deaf community input |
-| PoultryMedix | agriculture | Poultry health and medicine guidance concept for farmers. | Add symptom triage with veterinary safeguards, never direct medicine dosing. | Hard | Krishi Sathi BD (triage part built) |
-| KrishiSense | agriculture | Smart farming sensing concept for soil and crop conditions. | Add manual soil-moisture log and low-cost sensor guide. | Medium | Krishi Sathi BD (tips part built) |
-| HydroLens | agriculture | Water quality and irrigation insight concept. | Add irrigation schedule helper and water-saving checklist. | Medium | Krishi Sathi BD (tips part built) |
-| Bhumi Bondhu | agriculture | A soil and land friend for farmers. | Add district and season soil tips with fertiliser caution. | Easy | Krishi Sathi BD (built) |
+| PoultryMedix | agriculture | Poultry health and medicine guidance concept for farmers. | Add symptom triage with veterinary safeguards, never direct medicine dosing. | Hard | KrishiSathi BD (triage part built) |
+| KrishiSense | agriculture | Smart farming sensing concept for soil and crop conditions. | Add manual soil-moisture log and low-cost sensor guide. | Medium | KrishiSathi BD (tips part built) |
+| HydroLens | agriculture | Water quality and irrigation insight concept. | Add irrigation schedule helper and water-saving checklist. | Medium | KrishiSathi BD (tips part built) |
+| Bhumi Bondhu | agriculture | A soil and land friend for farmers. | Add district and season soil tips with fertiliser caution. | Easy | KrishiSathi BD (built) |
 | Terrava | agriculture | Land and environment concept for rural communities. | Add land-use diary and tree-planting tracker. | Easy | Future: priority 3 |
-| Rice AI Doctor | agriculture | Rice disease diagnosis concept from leaf photos. | Add photo triage questionnaire with not-a-diagnosis safeguards. | Hard | Krishi Sathi BD (triage part built) |
-| AgroLeaf AI | agriculture | Leaf disease detection concept for crops. | Add leaf-sign checklist and agriculture-officer referral flow. | Hard | Krishi Sathi BD (triage part built) |
-| RoadEye AI | civic | Road damage and pothole detection with map reporting. | Add photo report, duplicate warning and status tracking. | Medium | Elaka Report BD (built) |
-| AmarElaka AI | civic | Community problem reporting for a neighbourhood. | Add category, area, search, stats and resolved tracking. | Easy | Elaka Report BD (built) |
+| Rice AI Doctor | agriculture | Rice disease diagnosis concept from leaf photos. | Add photo triage questionnaire with not-a-diagnosis safeguards. | Hard | KrishiSathi BD (triage part built) |
+| AgroLeaf AI | agriculture | Leaf disease detection concept for crops. | Add leaf-sign checklist and agriculture-officer referral flow. | Hard | KrishiSathi BD (triage part built) |
+| RoadEye AI | civic | Road damage and pothole detection with map reporting. | Add photo report, duplicate warning and status tracking. | Medium | ElakaReport BD (built) |
+| AmarElaka AI | civic | Community problem reporting for a neighbourhood. | Add category, area, search, stats and resolved tracking. | Easy | ElakaReport BD (built) |
 | Jhuli | civic | Citizen rights and public services explained in plain Bangla. | Add service directory with required documents checklist. | Easy | Future: priority 1 |
 | NAGORIK AI | civic | Government services guide for citizens. | Add step-by-step service flows with official links only. | Medium | Future: priority 1 |
 | Smart Electricity Consumption Transparency | civic | Real-time electricity use and bill prediction concept. | Add manual meter-reading log and monthly bill estimate. | Medium | Future: priority 2 |

@@ -7,7 +7,7 @@ const PROJECTS=[
   "summary": "SSC/HSC study and career pathway guidance in Bangla and English.",
   "plan": "Add group choice, admission roadmap and deadline tracker as an offline PWA.",
   "difficulty": "Easy",
-  "flagship": "Shikha Path BD (built)"
+  "flagship": "ShikhaPath BD (built)"
  },
  {
   "name": "History Through Artworks",
@@ -87,7 +87,7 @@ const PROJECTS=[
   "summary": "Poultry health and medicine guidance concept for farmers.",
   "plan": "Add symptom triage with veterinary safeguards, never direct medicine dosing.",
   "difficulty": "Hard",
-  "flagship": "Krishi Sathi BD (triage part built)"
+  "flagship": "KrishiSathi BD (triage part built)"
  },
  {
   "name": "KrishiSense",
@@ -95,7 +95,7 @@ const PROJECTS=[
   "summary": "Smart farming sensing concept for soil and crop conditions.",
   "plan": "Add manual soil-moisture log and low-cost sensor guide.",
   "difficulty": "Medium",
-  "flagship": "Krishi Sathi BD (tips part built)"
+  "flagship": "KrishiSathi BD (tips part built)"
  },
  {
   "name": "HydroLens",
@@ -103,7 +103,7 @@ const PROJECTS=[
   "summary": "Water quality and irrigation insight concept.",
   "plan": "Add irrigation schedule helper and water-saving checklist.",
   "difficulty": "Medium",
-  "flagship": "Krishi Sathi BD (tips part built)"
+  "flagship": "KrishiSathi BD (tips part built)"
  },
  {
   "name": "Bhumi Bondhu",
@@ -111,7 +111,7 @@ const PROJECTS=[
   "summary": "A soil and land friend for farmers.",
   "plan": "Add district and season soil tips with fertiliser caution.",
   "difficulty": "Easy",
-  "flagship": "Krishi Sathi BD (built)"
+  "flagship": "KrishiSathi BD (built)"
  },
  {
   "name": "Terrava",
@@ -127,7 +127,7 @@ const PROJECTS=[
   "summary": "Rice disease diagnosis concept from leaf photos.",
   "plan": "Add photo triage questionnaire with not-a-diagnosis safeguards.",
   "difficulty": "Hard",
-  "flagship": "Krishi Sathi BD (triage part built)"
+  "flagship": "KrishiSathi BD (triage part built)"
  },
  {
   "name": "AgroLeaf AI",
@@ -135,7 +135,7 @@ const PROJECTS=[
   "summary": "Leaf disease detection concept for crops.",
   "plan": "Add leaf-sign checklist and agriculture-officer referral flow.",
   "difficulty": "Hard",
-  "flagship": "Krishi Sathi BD (triage part built)"
+  "flagship": "KrishiSathi BD (triage part built)"
  },
  {
   "name": "RoadEye AI",
@@ -143,7 +143,7 @@ const PROJECTS=[
   "summary": "Road damage and pothole detection with map reporting.",
   "plan": "Add photo report, duplicate warning and status tracking.",
   "difficulty": "Medium",
-  "flagship": "Elaka Report BD (built)"
+  "flagship": "ElakaReport BD (built)"
  },
  {
   "name": "AmarElaka AI",
@@ -151,7 +151,7 @@ const PROJECTS=[
   "summary": "Community problem reporting for a neighbourhood.",
   "plan": "Add category, area, search, stats and resolved tracking.",
   "difficulty": "Easy",
-  "flagship": "Elaka Report BD (built)"
+  "flagship": "ElakaReport BD (built)"
  },
  {
   "name": "Jhuli",
@@ -235,19 +235,48 @@ const PROJECTS=[
  }
 ];
 const TOTAL_SHOWCASE=44;
-function searchProjects(list,query,cat){
- const q=(query||'').trim().toLowerCase();
- return list.filter(p=>(cat==='all'||p.cat===cat)&&(!q||(p.name+' '+p.summary+' '+p.plan).toLowerCase().includes(q)));}
+const DIFFICULTIES=['Easy','Medium','Hard'];
+// The three catalogue ideas already built and live. Links need internet;
+// the catalogue itself works offline.
+const FLAGSHIPS=[
+ {name:'ShikhaPath BD',url:'https://abusufian777.github.io/shikha-path-bd/',blurb:'SSC/HSC study and career pathway planner, built from Poth Dekhao.'},
+ {name:'ElakaReport BD',url:'https://abusufian777.github.io/elaka-report-bd/',blurb:'Neighbourhood problem reporting, built from RoadEye AI and AmarElaka AI.'},
+ {name:'KrishiSathi BD',url:'https://abusufian777.github.io/krishi-sathi-bd/',blurb:'Farmer assistant with safety safeguards, built from Bhumi Bondhu and the crop ideas.'}
+];
+function searchProjects(list,query,cat,difficulty){
+ const words=(query||'').trim().toLowerCase().split(/\s+/).filter(Boolean);
+ const c=cat||'all', d=difficulty||'all';
+ return list.filter(p=>{
+  if(c!=='all'&&p.cat!==c)return false;
+  if(d!=='all'&&p.difficulty!==d)return false;
+  const hay=(p.name+' '+p.cat+' '+p.difficulty+' '+p.summary+' '+p.plan+' '+p.flagship).toLowerCase();
+  return words.every(w=>hay.includes(w));});}
 function byCategory(list){const out={};list.forEach(p=>out[p.cat]=(out[p.cat]||0)+1);return out;}
-if(typeof module!=='undefined')module.exports={PROJECTS,TOTAL_SHOWCASE,searchProjects,byCategory};
+// Ordered [{value,count}] for the filter chips, so the page never hard-codes counts.
+function categoryCounts(list){const counts=byCategory(list);
+ return Object.keys(counts).sort().map(cat=>({value:cat,count:counts[cat]}));}
+function difficultyCounts(list){return DIFFICULTIES.map(d=>({value:d,count:list.filter(p=>p.difficulty===d).length}));}
+function escapeHtml(text){return String(text).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+if(typeof module!=='undefined')module.exports={PROJECTS,TOTAL_SHOWCASE,DIFFICULTIES,FLAGSHIPS,searchProjects,byCategory,categoryCounts,difficultyCounts,escapeHtml};
 if(typeof document!=='undefined'){
  const $=id=>document.getElementById(id);
- $('langBtn').style.display='none';
+ const state={cat:'all',difficulty:'all'};let refocus=null;
+ function chips(el,items,key,allLabel){
+  const all=[{value:'all',count:PROJECTS.length}].concat(items);
+  el.innerHTML=all.map(i=>'<button type="button" class="chip" data-value="'+escapeHtml(i.value)+'" aria-pressed="'+(state[key]===i.value)+'">'
+   +(i.value==='all'?allLabel:escapeHtml(i.value.charAt(0).toUpperCase()+i.value.slice(1)))+' <span class="chip-count">'+i.count+'</span></button>').join('');
+  el.querySelectorAll('.chip').forEach(btn=>btn.onclick=()=>{state[key]=btn.dataset.value;refocus={el:el.id,value:btn.dataset.value};render();});}
  function render(){
-  const list=searchProjects(PROJECTS,$('q').value,$('cat').value);
+  chips($('catChips'),categoryCounts(PROJECTS),'cat','All categories');
+  chips($('diffChips'),difficultyCounts(PROJECTS),'difficulty','All levels');
+  const list=searchProjects(PROJECTS,$('q').value,state.cat,state.difficulty);
   $('count').textContent=list.length+' of '+PROJECTS.length+' verified projects shown (showcase total: '+TOTAL_SHOWCASE+')';
-  $('list').innerHTML=list.length?list.map(p=>'<div class="item"><strong>'+p.name+'</strong> <span class="pill">'+p.cat+'</span><span class="pill">'+p.difficulty+'</span>'
-   +'<br><span class="muted">'+p.summary+'</span><br>Improvement plan: '+p.plan+'<br><span class="muted">'+p.flagship+'</span></div>').join('')
-   :'<p class="muted">No projects match.</p>';}
- $('q').oninput=render;$('cat').onchange=render;render();
+  $('list').innerHTML=list.length?list.map(p=>'<div class="item"><strong>'+escapeHtml(p.name)+'</strong> <span class="pill">'+escapeHtml(p.cat)+'</span><span class="pill">'+escapeHtml(p.difficulty)+'</span>'
+   +'<br><span class="muted">'+escapeHtml(p.summary)+'</span><br>Improvement plan: '+escapeHtml(p.plan)+'<br><span class="muted">'+escapeHtml(p.flagship)+'</span></div>').join('')
+   :'<p class="muted">No projects match. Try fewer search words, or use Reset above.</p>';
+  // Chips are rebuilt each render; put keyboard focus back on the one just used.
+  if(refocus){const btn=$(refocus.el).querySelector('[data-value="'+refocus.value+'"]');if(btn)btn.focus();refocus=null;}}
+ $('q').oninput=render;
+ $('resetBtn').onclick=()=>{$('q').value='';state.cat='all';state.difficulty='all';render();$('q').focus();};
+ render();
 }

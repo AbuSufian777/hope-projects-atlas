@@ -1,35 +1,52 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="theme-color" content="#d7263d"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Hope Projects Atlas</title><meta name="description" content="A searchable catalogue of student project ideas from the AI for ALL / Send A Little Hope academy showcase, with an improvement plan for each. Names are listed factually; summaries and plans are original."><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
+<title>Hope Projects Atlas</title><meta name="description" content="Search 29 verified student project ideas by category and difficulty, with an improvement plan for each and live links to the three built flagships. Free, offline, no tracking."><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#fff5f5;color:#241114}
 header{background:linear-gradient(135deg,#8f0f22,#d7263d);color:#fff;padding:28px 18px}
 .wrap{max-width:980px;margin:0 auto;padding:0 16px}
 h1{margin:0 0 6px;font-size:clamp(28px,6vw,44px)} .sub{opacity:.92;max-width:720px;line-height:1.5}
-.bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-button,select,input,textarea{font:inherit;border-radius:12px;border:1px solid #e5b7bc;padding:11px 13px;background:#fff;color:#241114}
+button,input{font:inherit;border-radius:12px;border:1px solid #e5b7bc;padding:11px 13px;background:#fff;color:#241114}
 button{background:#d7263d;color:#fff;border:0;cursor:pointer;font-weight:650}button.ghost{background:#fff;color:#a31226;border:1px solid #fff}
-button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #ffb3ba;outline-offset:2px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #ffb3ba;outline-offset:2px}
 main{padding:22px 0 44px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
 .card{background:#fff;border:1px solid #f0d2d5;border-radius:18px;padding:18px;box-shadow:0 8px 24px rgba(143,15,34,.07)}
 .card h2,.card h3{margin-top:0;color:#8f0f22}label{display:block;font-weight:650;margin:12px 0 6px}
-input,select,textarea{width:100%}textarea{min-height:86px;resize:vertical}
+input{width:100%}
 .pill{display:inline-block;background:#ffe3e6;color:#8f0f22;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700;margin:2px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px}
+.chip{background:#fff;color:#8f0f22;border:1px solid #e5b7bc;border-radius:999px;padding:7px 13px;font-weight:650;cursor:pointer}
+.chip:hover{border-color:#d7263d}
+.chip[aria-pressed="true"]{background:#d7263d;color:#fff;border-color:#d7263d}
+.chip-count{opacity:.75;font-weight:700;font-size:13px}
+.flag-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:12px}
+.flag{background:#fff5f5;border:1px solid #f0d2d5;border-radius:14px;padding:15px}
+.flag h3{margin:0 0 6px}.flag p{margin:0 0 10px}
+.flag a{color:#a31226;font-weight:700;word-break:break-all}
+.reset{margin-top:12px}
 .muted{color:#6d5559;line-height:1.55}.warn{background:#fff7e6;border:1px solid #f2d492;border-radius:14px;padding:13px;line-height:1.55}
 .item{border-top:1px solid #f3dde0;padding:12px 0}.item:first-child{border-top:0}
-footer{padding:24px 0;color:#6d5559}img.preview{max-width:100%;border-radius:14px;margin-top:10px}
+footer{padding:24px 0;color:#6d5559}main .card{margin-bottom:16px}.flabel{font-weight:650;margin:12px 0 6px}
+button.ghost{border-color:#e5b7bc}
 @media(max-width:560px){header{padding:22px 14px}.card{padding:15px}}
 </style></head><body>
 <header><div class="wrap"><h1>Hope Projects Atlas</h1><p class="sub" id="subtitle">A searchable catalogue of student project ideas from the AI for ALL / Send A Little Hope academy showcase, with an improvement plan for each. Names are listed factually; summaries and plans are original.</p>
-<div class="bar"><button class="ghost" id="langBtn" type="button">বাংলা / English</button></div></div></header>
+</div></header>
 <main class="wrap">
+<section class="card"><h2>Built flagships — live now</h2>
+<p class="muted">Three ideas from this catalogue are already built as free web apps. The links open the live sites, so they need internet; this catalogue itself works offline.</p>
+<div class="flag-grid">
+<div class="flag"><h3>ShikhaPath BD</h3><p class="muted">SSC/HSC study and career pathway planner, built from Poth Dekhao.</p><a href="https://abusufian777.github.io/shikha-path-bd/" target="_blank" rel="noopener noreferrer">abusufian777.github.io/shikha-path-bd</a></div>
+<div class="flag"><h3>ElakaReport BD</h3><p class="muted">Neighbourhood problem reporting, built from RoadEye AI and AmarElaka AI.</p><a href="https://abusufian777.github.io/elaka-report-bd/" target="_blank" rel="noopener noreferrer">abusufian777.github.io/elaka-report-bd</a></div>
+<div class="flag"><h3>KrishiSathi BD</h3><p class="muted">Farmer assistant with safety safeguards, built from Bhumi Bondhu and the crop ideas.</p><a href="https://abusufian777.github.io/krishi-sathi-bd/" target="_blank" rel="noopener noreferrer">abusufian777.github.io/krishi-sathi-bd</a></div>
+</div></section>
 <section class="card"><h2>Search the catalogue</h2>
-<label for="q">Search by name or keyword</label><input id="q" placeholder="rice, civic, sign...">
-<label for="cat">Category</label><select id="cat"><option value="all">All categories</option>
-<option>education</option><option>health</option><option>agriculture</option><option>civic</option>
-<option>accessibility</option><option>finance</option><option>community</option></select>
+<label for="q">Search by name or keyword</label><input id="q" type="search" autocomplete="off" placeholder="rice, civic, sign...">
+<div class="flabel" id="catLabel">Category</div><div class="chips" id="catChips" role="group" aria-labelledby="catLabel"></div>
+<div class="flabel" id="diffLabel">Difficulty</div><div class="chips" id="diffChips" role="group" aria-labelledby="diffLabel"></div>
+<button type="button" class="ghost reset" id="resetBtn">Reset search and filters</button>
 <p id="count" class="muted" aria-live="polite"></p><div id="list"></div>
 <p class="warn">The academy showcase lists 44 projects. This catalogue documents the 29 names verified from the Facebook Photos posts and showcase pages 1-2 on 19 Dec 2026. The remaining 15 names from showcase pages 3-5 could not be fetched and verified during this build, so they are not invented here. They will be added after a verified re-check.</p>
 </section></main>
-<footer class="wrap">Built by Abu Sufian · Free · Works offline after first load · No account, no tracking.</footer>
+<footer class="wrap">Built by Abu Sufian (<a href="https://github.com/AbuSufian777" target="_blank" rel="noopener noreferrer">github.com/AbuSufian777</a>) · Free · Works offline after first load · No account, no tracking.</footer>
 <script src="app.js"></script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');</script>
 </body></html>
